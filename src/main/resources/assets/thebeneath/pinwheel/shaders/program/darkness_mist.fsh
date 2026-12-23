@@ -298,8 +298,8 @@ float biomeFactor = darknessAt(position.xz);
 // Sample Minecraft's block-light level.
 float blockLight = lightAt(position.xz);
 
-// Fog starts disappearing above light level 3,
-// becoming fully cleared by light level 4.
+// Fog starts disappearing above light level 5,
+// becoming fully cleared by light level 11.
 float lightClearing = smoothstep(
 5.0,
 11.0,

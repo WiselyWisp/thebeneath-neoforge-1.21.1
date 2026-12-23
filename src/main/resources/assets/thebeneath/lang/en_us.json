@@ -25,5 +25,9 @@
   "item.thebeneath.mysterious_plushie": "Mysterious Plushie",
   "subtitles.thebeneath.echo_footstep": "Distant footsteps",
   "item.thebeneath.old_note": "Old Note",
-  "block.thebeneath.brittle_bedrock": "Brittle Bedrock"
+  "block.thebeneath.brittle_bedrock": "Brittle Bedrock",
+
+  "death.attack.thebeneath.void_corruption": "%1$s was consumed by the Void",
+  "death.attack.thebeneath.void_corruption.player": "%1$s was consumed by the Void while fighting %2$s"
+
 }
