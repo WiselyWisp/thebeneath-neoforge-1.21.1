@@ -7,7 +7,8 @@
       "lost": "thebeneath:lost",
       "hills": "thebeneath:shattered_hills",
       "unstable": "thebeneath:unstable_plains",
-      "shrubland": "thebeneath:shrubland"
+      "shrubland": "thebeneath:shrubland",
+      "darkness": "thebeneath:darkness"
     }
   }
 }

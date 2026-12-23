@@ -16,24 +16,29 @@ public final class NaturalBeneathBiomeSource extends BiomeSource {
                     Biome.CODEC.fieldOf("lost").forGetter(source -> source.lost),
                     Biome.CODEC.fieldOf("hills").forGetter(source -> source.hills),
                     Biome.CODEC.fieldOf("unstable").forGetter(source -> source.unstable),
-                    Biome.CODEC.fieldOf("shrubland").forGetter(source -> source.shrubland)
+                    Biome.CODEC.fieldOf("shrubland").forGetter(source -> source.shrubland),
+                    Biome.CODEC.fieldOf("darkness").forGetter(source -> source.darkness)
+
             ).apply(instance, NaturalBeneathBiomeSource::new));
 
     private final Holder<Biome> lost;
     private final Holder<Biome> hills;
     private final Holder<Biome> unstable;
     private final Holder<Biome> shrubland;
+    private final Holder<Biome> darkness;
 
     public NaturalBeneathBiomeSource(
             Holder<Biome> lost,
             Holder<Biome> hills,
             Holder<Biome> unstable,
-            Holder<Biome> shrubland) {
+            Holder<Biome> shrubland,
+            Holder<Biome> darkness) {
 
         this.lost = lost;
         this.hills = hills;
         this.unstable = unstable;
         this.shrubland = shrubland;
+        this.darkness = darkness;
     }
 
     @Override
@@ -43,7 +48,7 @@ public final class NaturalBeneathBiomeSource extends BiomeSource {
 
     @Override
     protected Stream<Holder<Biome>> collectPossibleBiomes() {
-        return Stream.of(lost, hills, unstable, shrubland);
+        return Stream.of(lost, hills, unstable, shrubland, darkness);
     }
 
     private static double hash(int x, int z) {
@@ -88,10 +93,20 @@ public final class NaturalBeneathBiomeSource extends BiomeSource {
             return unstable;
         }
 
+        double darknessNoise = valueNoise(
+                x * 1.5 + 41.3,
+                z * 1.5 - 88.9
+        );
+
+        if (darknessNoise > 0.58) {
+            return darkness;
+        }
+
         double shrubNoise = valueNoise(
                 x * 3.0 - 64.5,
                 z * 3.0 + 109.2
         );
+
         if (shrubNoise > 0.32) {
             return shrubland;
         }

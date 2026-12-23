@@ -48,13 +48,11 @@ public final class BiomeTerrainGenerator extends ChunkGenerator {
             ResourceLocation location = key.location();
 
             return location.equals(
-                    ResourceLocation.fromNamespaceAndPath(
-                            "thebeneath", "lost"
-                    )
+                    ResourceLocation.fromNamespaceAndPath("thebeneath", "lost")
             ) || location.equals(
-                    ResourceLocation.fromNamespaceAndPath(
-                            "thebeneath", "unstable_plains"
-                    )
+                    ResourceLocation.fromNamespaceAndPath("thebeneath", "unstable_plains")
+            ) || location.equals(
+                    ResourceLocation.fromNamespaceAndPath("thebeneath", "darkness")
             );
         }).orElse(false);
     }
