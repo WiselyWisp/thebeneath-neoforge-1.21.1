@@ -15,15 +15,13 @@ public final class ModItemGroup {
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> THE_BENEATH_GROUP =
             TABS.register("thebeneath", () -> CreativeModeTab.builder()
                     .title(Component.translatable("itemgroup.thebeneath"))
-                    .icon(() -> new ItemStack(ModBlocks.CRACKED_BEDROCK.get()))
+                    .icon(() -> new ItemStack(ModItems.ICON_ITEM.get()))
                     .displayItems((parameters, entries) -> {
                         entries.accept(ModItems.EXPLORER_MAP.get());
                         entries.accept(ModItems.MYSTERIOUS_PLUSHIE.get());
-                        entries.accept(ModItems.VOID_WANDERER_SPAWN_EGG.get());
                         entries.accept(ModItems.ESSENCE_BUCKET.get());
                         entries.accept(ModBlocks.ANCIENT_LIGHT_ORB.get());
                         entries.accept(ModBlocks.VOID_FLOWER_BULB.get());
-                        entries.accept(ModBlocks.VOID_FLOWER_STALK.get());
                         entries.accept(ModBlocks.CRACKED_BEDROCK.get());
                         entries.accept(ModItems.OLD_NOTE.get());
                         entries.accept(ModBlocks.BRITTLE_BEDROCK.get());

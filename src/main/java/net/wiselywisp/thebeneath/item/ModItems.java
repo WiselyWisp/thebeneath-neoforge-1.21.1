@@ -41,8 +41,9 @@ public final class ModItems {
             new DummyLootItem(new Item.Properties().stacksTo(1),
                     ResourceLocation.fromNamespaceAndPath(TheBeneath.MOD_ID, "map")));
 
-    public static final DeferredItem<SpawnEggItem> VOID_WANDERER_SPAWN_EGG = ITEMS.registerItem(
-            "void_wanderer_spawn_egg", properties -> new SpawnEggItem(ModEntities.VOID_WANDERER.get(), 0x21152F, 0xB88AFF, properties));
+    public static final DeferredItem<Item> ICON_ITEM = ITEMS.register("icon_item", () ->
+            new Item(new Item.Properties().stacksTo(1)));
+
 
     public static final DeferredItem<OldNoteItem> OLD_NOTE = ITEMS.register("old_note", () ->
             new OldNoteItem(new Item.Properties().stacksTo(1)));

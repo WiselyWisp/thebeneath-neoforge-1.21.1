@@ -15,8 +15,8 @@ import net.wiselywisp.thebeneath.world.dimension.ModDimensions;
 
 
 public final class VoidRiftSpawner {
-    private static final ResourceKey<Biome> SHATTERED_HILLS = ResourceKey.create(Registries.BIOME,
-            ResourceLocation.fromNamespaceAndPath(TheBeneath.MOD_ID, "shattered_hills"));
+    private static final ResourceKey<Biome> DARKNESS = ResourceKey.create(Registries.BIOME,
+            ResourceLocation.fromNamespaceAndPath(TheBeneath.MOD_ID, "darkness"));
     private static final int INTERVAL = 20 * 30;
     private VoidRiftSpawner() { }
 
@@ -26,7 +26,7 @@ public final class VoidRiftSpawner {
                 || !level.getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING)) return;
         for (ServerPlayer player : level.players()) {
             if (player.isSpectator() || !player.isAlive() || level.random.nextInt(4) != 0) continue;
-            if (!level.getBiome(player.blockPosition()).is(SHATTERED_HILLS)) continue;
+            if (!level.getBiome(player.blockPosition()).is(DARKNESS)) continue;
             if (level.getEntitiesOfClass(VoidRift.class,
                     new AABB(player.blockPosition()).inflate(112)).size() >= 2) continue;
             for (int attempt = 0; attempt < 14; attempt++) {
@@ -38,7 +38,7 @@ public final class VoidRiftSpawner {
                 for (int y = 100; y >= 25; y--) {
                     BlockPos floor = new BlockPos(x, y, z);
                     BlockPos space = floor.above();
-                    if (!level.getBiome(space).is(SHATTERED_HILLS)
+                    if (!level.getBiome(space).is(DARKNESS)
                             || !level.getBlockState(floor).isSolid()
                             || !level.getBlockState(space).isAir()
                             || !level.getBlockState(space.above()).isAir()
