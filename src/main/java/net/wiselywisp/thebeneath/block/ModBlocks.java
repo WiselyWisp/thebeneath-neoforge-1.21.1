@@ -9,6 +9,8 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.wiselywisp.thebeneath.TheBeneath;
+import net.wiselywisp.thebeneath.block.custom.ArchaeologyTableBlock;
+
 
 public final class ModBlocks {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(TheBeneath.MOD_ID);
@@ -53,7 +55,11 @@ public final class ModBlocks {
     public static final DeferredBlock<ShrublandGrassBlock> SHRUBLAND_GRASS = BLOCKS.register(
             "shrubland_grass",
             () -> new ShrublandGrassBlock(
-                    BlockBehaviour.Properties.ofFullCopy(Blocks.GRASS_BLOCK)
-            )
-    );
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.GRASS_BLOCK)));
+
+    public static final DeferredBlock<ArchaeologyTableBlock>
+            ARCHAEOLOGY_TABLE = BLOCKS.register(
+            "archaeology_table",
+            () -> new ArchaeologyTableBlock(
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.CARTOGRAPHY_TABLE).noOcclusion()));
 }

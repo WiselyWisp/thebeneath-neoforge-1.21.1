@@ -32,6 +32,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> STABLE_VOID_CORE = ITEMS.registerSimpleBlockItem(ModBlocks.STABLE_VOID_CORE);
     public static final DeferredItem<BlockItem> BEDROCK_REMOVER = ITEMS.registerSimpleBlockItem(ModBlocks.BEDROCK_REMOVER);
     public static final DeferredItem<BlockItem> BRITTLE_BEDROCK = ITEMS.registerSimpleBlockItem(ModBlocks.BRITTLE_BEDROCK);
+    public static final DeferredItem<BlockItem> ARCHAEOLOGY_TABLE = ITEMS.registerSimpleBlockItem(ModBlocks.ARCHAEOLOGY_TABLE);
 
     public static final DeferredItem<Item> WOZZY_DISC = ITEMS.register("wozzy_disc", () ->
             new Item(new Item.Properties().jukeboxPlayable(ModSounds.WOZZY_KEY).stacksTo(1)));
@@ -45,5 +46,7 @@ public final class ModItems {
 
     public static final DeferredItem<OldNoteItem> OLD_NOTE = ITEMS.register("old_note", () ->
             new OldNoteItem(new Item.Properties().stacksTo(1)));
+
+
     private ModItems() {}
 }

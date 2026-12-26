@@ -77,9 +77,10 @@ versionRange="[1.2.0,)"
 ordering="AFTER"
 side="BOTH"
 
+[[mixins]]
+config="thebeneath.mixins.json"
 
-# Veil is REQUIRED on clients and shipped nested via NeoForge Jar-in-Jar.
-# Dedicated servers do not run the graphical renderer.
+
 [[dependencies.${mod_id}]]
 modId="veil"
 type="required"

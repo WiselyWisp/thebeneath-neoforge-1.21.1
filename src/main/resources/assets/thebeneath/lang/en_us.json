@@ -28,6 +28,9 @@
   "block.thebeneath.brittle_bedrock": "Brittle Bedrock",
 
   "death.attack.thebeneath.void_corruption": "%1$s was consumed by the Void",
-  "death.attack.thebeneath.void_corruption.player": "%1$s was consumed by the Void while fighting %2$s"
+  "death.attack.thebeneath.void_corruption.player": "%1$s was consumed by the Void while fighting %2$s",
+  "block.thebeneath.archaeology_table": "Archaeology Table",
+  "item.thebeneath.archaeology_table": "Archaeology Table",
+  "entity.minecraft.villager.thebeneath.archaeologist": "Archaeologist"
 
 }

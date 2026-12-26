@@ -27,6 +27,7 @@ public final class ModItemGroup {
                         entries.accept(ModBlocks.CRACKED_BEDROCK.get());
                         entries.accept(ModItems.OLD_NOTE.get());
                         entries.accept(ModBlocks.BRITTLE_BEDROCK.get());
+                        entries.accept(ModItems.ARCHAEOLOGY_TABLE.get());
                     }).build());
     private ModItemGroup() {}
 }

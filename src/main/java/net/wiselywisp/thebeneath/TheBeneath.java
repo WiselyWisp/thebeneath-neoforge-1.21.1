@@ -42,6 +42,7 @@ import net.wiselywisp.thebeneath.world.gen.ModBiomeSources;
 import net.wiselywisp.thebeneath.world.gen.CeilingExitOpeningHandler;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import net.wiselywisp.thebeneath.villager.ModVillagers;
 
 import java.util.Collections;
 import java.util.Optional;
@@ -68,12 +69,15 @@ public final class TheBeneath {
         ModChunkGenerators.TYPES.register(modEventBus);
         ModBiomeSources.TYPES.register(modEventBus);
 
+        ModVillagers.POI_TYPES.register(modEventBus);
+        ModVillagers.PROFESSIONS.register(modEventBus);
+
+
         NeoForge.EVENT_BUS.addListener(this::onServerTick);
         NeoForge.EVENT_BUS.addListener(VoidExposureHandler::onRespawn);
         NeoForge.EVENT_BUS.addListener(EmptyAttunementServer::onPlayerTick);
         modEventBus.addListener(EmptyAttunementNetwork::register);
         NeoForge.EVENT_BUS.addListener(CeilingExitOpeningHandler::onChunkLoad);
-        NeoForge.EVENT_BUS.addListener(this::addVillagerTrades);
         LOGGER.info("Loading The Beneath for NeoForge 1.21.1");
     }
 
@@ -111,13 +115,5 @@ public final class TheBeneath {
         }
     }
 
-    private void addVillagerTrades(VillagerTradesEvent event) {
-        if (event.getType() != VillagerProfession.CARTOGRAPHER) return;
-        event.getTrades().get(2).add((trader, random) -> new MerchantOffer(
-                new ItemCost(Items.EMERALD, 12),
-                Optional.of(new ItemCost(Items.COMPASS, 1)),
-                new ItemStack(ModItems.EXPLORER_MAP.get()),
-                1, 2, 0.04F
-        ));
-    }
+
 }
