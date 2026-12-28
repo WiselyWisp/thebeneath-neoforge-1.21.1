@@ -5,16 +5,13 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.SpawnEggItem;
 import net.wiselywisp.thebeneath.entity.ModEntities;
-import net.wiselywisp.thebeneath.item.custom.FragileVoidBucket;
+import net.wiselywisp.thebeneath.item.custom.*;
 import net.wiselywisp.thebeneath.fluid.ModFluids;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.wiselywisp.thebeneath.TheBeneath;
 import net.wiselywisp.thebeneath.block.ModBlocks;
-import net.wiselywisp.thebeneath.item.custom.DummyLootItem;
-import net.wiselywisp.thebeneath.item.custom.MysteriousPlushieItem;
 import net.wiselywisp.thebeneath.sound.ModSounds;
-import net.wiselywisp.thebeneath.item.custom.OldNoteItem;
 
 public final class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(TheBeneath.MOD_ID);
@@ -47,6 +44,9 @@ public final class ModItems {
 
     public static final DeferredItem<OldNoteItem> OLD_NOTE = ITEMS.register("old_note", () ->
             new OldNoteItem(new Item.Properties().stacksTo(1)));
+
+    public static final DeferredItem<HandBellItem> HAND_BELL = ITEMS.registerItem("hand_bell",HandBellItem::new,
+            new Item.Properties().stacksTo(1));
 
 
     private ModItems() {}

@@ -37,6 +37,11 @@
           "type": "minecraft:item",
           "name": "thebeneath:void_flower_bulb",
           "weight": 50
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebeneath:wozzy_disc",
+          "weight": 10
         }
       ]
     }

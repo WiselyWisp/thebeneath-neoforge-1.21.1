@@ -1,0 +1,13 @@
+{
+  "entries": [
+    {
+      "enum": "net/minecraft/client/model/HumanoidModel$ArmPose",
+      "name": "THEBENEATH_HAND_BELL",
+      "constructor": "(ZLnet/neoforged/neoforge/client/IArmPoseTransformer;)V",
+      "parameters": {
+        "class": "net/wiselywisp/thebeneath/client/HandBellPoseParameters",
+        "field": "HAND_BELL_POSE"
+      }
+    }
+  ]
+}
