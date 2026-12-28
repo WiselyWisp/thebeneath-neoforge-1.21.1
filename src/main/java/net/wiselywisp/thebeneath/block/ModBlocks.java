@@ -10,6 +10,7 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.wiselywisp.thebeneath.TheBeneath;
 import net.wiselywisp.thebeneath.block.custom.ArchaeologyTableBlock;
+import net.wiselywisp.thebeneath.block.custom.VoidGatewayBlock;
 
 
 public final class ModBlocks {
@@ -45,6 +46,11 @@ public final class ModBlocks {
     public static final DeferredBlock<Ancient_Light_Orb> STABLE_VOID_CORE = BLOCKS.registerBlock(
             "stable_void_core", Ancient_Light_Orb::new,
             BlockBehaviour.Properties.of().strength(2, 3600000.0F).lightLevel(s -> 8));
+
+    public static final DeferredBlock<VoidGatewayBlock> VOID_GATEWAY =
+            BLOCKS.registerBlock(
+                    "void_gateway", VoidGatewayBlock::new,
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.END_GATEWAY));
 
 
     public static final DeferredBlock<BrittleBedrockBlock> BRITTLE_BEDROCK =

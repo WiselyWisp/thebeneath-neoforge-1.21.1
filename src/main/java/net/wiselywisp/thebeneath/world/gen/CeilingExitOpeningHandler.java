@@ -6,6 +6,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.event.level.ChunkEvent;
+import net.wiselywisp.thebeneath.block.ModBlocks;
 import net.wiselywisp.thebeneath.world.dimension.ModDimensions;
 
 import java.util.Queue;
@@ -42,7 +43,9 @@ public final class CeilingExitOpeningHandler {
                     boolean gatewayBelow = false;
                     for (int y = ceilingY - 2; y <= ceilingY - 1; y++) {
                         pos.set(x, y, z);
-                        if (level.getBlockState(pos).is(Blocks.END_GATEWAY)) {
+                        if (level.getBlockState(pos).is(
+                                ModBlocks.VOID_GATEWAY.get()
+                        )) {
                             gatewayBelow = true;
                             break;
                         }

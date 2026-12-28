@@ -1,8 +1,6 @@
 package net.wiselywisp.thebeneath.entity;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+
 import java.util.Set;
 import java.util.UUID;
 import java.util.WeakHashMap;
@@ -17,6 +15,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
 import net.wiselywisp.thebeneath.TheBeneath;
+import net.wiselywisp.thebeneath.block.ModBlocks;
 import net.wiselywisp.thebeneath.world.dimension.ModDimensions;
 
 
@@ -27,39 +26,84 @@ public final class VoidRiftTravel {
     private VoidRiftTravel() { }
 
     public static boolean tryTravel(ServerPlayer player) {
-        MinecraftServer server = player.getServer();
-        if (server == null || !player.isAlive() || player.isPassenger()) return false;
-        ServerLevel origin = player.serverLevel();
-        long now = server.overworld().getGameTime();
-        Map<UUID, Long> cooldown = COOLDOWNS.computeIfAbsent(server, ignored -> new java.util.HashMap<>());
-        if (cooldown.getOrDefault(player.getUUID(), Long.MIN_VALUE) > now) return false;
 
-        List<ServerLevel> destinations = new ArrayList<>();
-        for (ServerLevel level : server.getAllLevels()) {
-            if (level != origin) destinations.add(level);
+        MinecraftServer server = player.getServer();
+
+        if (server == null
+                || !player.isAlive()
+                || player.isPassenger()) {
+            return false;
         }
-        if (destinations.isEmpty()) return false;
-        Collections.shuffle(destinations, new java.util.Random(origin.random.nextLong()));
-        for (ServerLevel target : destinations) {
-            BlockPos destination = findSafeDestination(target, player);
-            if (destination == null) {
-                TheBeneath.LOGGER.debug("[Void Rift] No safe landing found in {} for {}", target.dimension().location(), player.getScoreboardName());
-                continue;
-            }
-            player.stopRiding();
-            boolean teleported = player.teleportTo(target, destination.getX() + 0.5,
-                    destination.getY(), destination.getZ() + 0.5,
-                    Set.of(), player.getYRot(), 0.0F);
-            if (teleported) {
-                player.setDeltaMovement(0.0, 0.0, 0.0);
-                player.resetFallDistance();
-                cooldown.put(player.getUUID(), now + COOLDOWN_TICKS);
-                TheBeneath.LOGGER.info("[Void Rift] Sent {} from {} to {} at {}", player.getScoreboardName(),
-                        origin.dimension().location(), target.dimension().location(), destination);
-                return true;
-            }
+
+        ServerLevel origin = player.serverLevel();
+
+        ServerLevel target = server.getLevel(
+                ModDimensions.THE_BENEATH_LEVEL_KEY
+        );
+
+        if (target == null) {
+            TheBeneath.LOGGER.warn(
+                    "[Void Rift] The Beneath dimension is unavailable."
+            );
+            return false;
         }
-        TheBeneath.LOGGER.debug("[Void Rift] No safe destination found for {}", player.getScoreboardName());
+
+        long now = server.overworld().getGameTime();
+
+        Map<UUID, Long> cooldown =
+                COOLDOWNS.computeIfAbsent(
+                        server,
+                        ignored -> new java.util.HashMap<>()
+                );
+
+        if (cooldown.getOrDefault(
+                player.getUUID(),
+                Long.MIN_VALUE
+        ) > now) {
+            return false;
+        }
+
+        BlockPos destination =
+                findSafeDestination(target, player);
+
+        if (destination == null) {
+            TheBeneath.LOGGER.warn(
+                    "[Void Rift] No safe destination found in The Beneath for {}",
+                    player.getScoreboardName()
+            );
+            return false;
+        }
+
+        boolean teleported = player.teleportTo(
+                target,
+                destination.getX() + 0.5,
+                destination.getY(),
+                destination.getZ() + 0.5,
+                Set.of(),
+                player.getYRot(),
+                0.0F
+        );
+
+        if (teleported) {
+
+            player.setDeltaMovement(0.0, 0.0, 0.0);
+            player.resetFallDistance();
+
+            cooldown.put(
+                    player.getUUID(),
+                    now + COOLDOWN_TICKS
+            );
+
+            TheBeneath.LOGGER.info(
+                    "[Void Rift] Sent {} from {} to The Beneath at {}",
+                    player.getScoreboardName(),
+                    origin.dimension().location(),
+                    destination
+            );
+
+            return true;
+        }
+
         return false;
     }
 
@@ -96,6 +140,7 @@ public final class VoidRiftTravel {
                 || beneath.isAir() || !beneath.getFluidState().isEmpty()
                 || !beneath.isFaceSturdy(level, floor, Direction.UP)
                 || !atFeet.isAir() || !atHead.isAir()
+                || beneath.is(ModBlocks.BRITTLE_BEDROCK.get())
                 || !atFeet.getFluidState().isEmpty() || !atHead.getFluidState().isEmpty()) return false;
 
         boolean beneathInteriorBedrock = level.dimension().equals(ModDimensions.THE_BENEATH_LEVEL_KEY)

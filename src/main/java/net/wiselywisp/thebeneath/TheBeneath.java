@@ -6,11 +6,6 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.npc.VillagerProfession;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.trading.ItemCost;
-import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.bus.api.IEventBus;
@@ -18,7 +13,6 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
-import net.neoforged.neoforge.event.village.VillagerTradesEvent;
 import net.wiselywisp.thebeneath.block.ModBlocks;
 import net.wiselywisp.thebeneath.effect.ModEffects;
 import net.wiselywisp.thebeneath.entity.ModEntities;
@@ -43,9 +37,10 @@ import net.wiselywisp.thebeneath.world.gen.CeilingExitOpeningHandler;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import net.wiselywisp.thebeneath.villager.ModVillagers;
-
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent;
 import java.util.Collections;
-import java.util.Optional;
+
 
 @Mod(TheBeneath.MOD_ID)
 public final class TheBeneath {
@@ -72,6 +67,7 @@ public final class TheBeneath {
         ModVillagers.POI_TYPES.register(modEventBus);
         ModVillagers.PROFESSIONS.register(modEventBus);
 
+        modEventBus.addListener((BlockEntityTypeAddBlocksEvent event) -> {event.modify(BlockEntityType.END_GATEWAY, ModBlocks.VOID_GATEWAY.get());});
 
         NeoForge.EVENT_BUS.addListener(this::onServerTick);
         NeoForge.EVENT_BUS.addListener(VoidExposureHandler::onRespawn);
