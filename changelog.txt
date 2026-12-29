@@ -4,6 +4,6 @@ Added new villager work station
 Added new villager structure
 Changed How rifts work
 Removed exit ground structure
-Fixed end gateway advancement being greanted when leaving the beneath
+Fixed end gateway advancement being granted when leaving the beneath
 Added new hand bell item for locating the exit
 Changed Loot table of the void wanderer
