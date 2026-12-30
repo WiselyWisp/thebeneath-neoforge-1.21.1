@@ -26,6 +26,7 @@ import net.wiselywisp.thebeneath.enchantment.EmptyAttunementNetwork;
 import net.wiselywisp.thebeneath.block.entity.ModBlockEntities;
 import net.wiselywisp.thebeneath.item.ModItemGroup;
 import net.wiselywisp.thebeneath.item.ModItems;
+import net.wiselywisp.thebeneath.menu.ModMenuTypes;
 import net.wiselywisp.thebeneath.sound.ModSounds;
 import net.wiselywisp.thebeneath.world.ModFeatures;
 import net.wiselywisp.thebeneath.world.dimension.ModDimensions;
@@ -63,7 +64,7 @@ public final class TheBeneath {
         ModStructureTypes.TYPES.register(modEventBus);
         ModChunkGenerators.TYPES.register(modEventBus);
         ModBiomeSources.TYPES.register(modEventBus);
-
+        ModMenuTypes.MENUS.register(modEventBus);
         ModVillagers.POI_TYPES.register(modEventBus);
         ModVillagers.PROFESSIONS.register(modEventBus);
 

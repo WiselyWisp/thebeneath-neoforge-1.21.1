@@ -4,7 +4,8 @@
   "package": "net.wiselywisp.thebeneath.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "StructureTemplatePoolAccessor"
+    "StructureTemplatePoolAccessor",
+    "UnbreakableBlockStateMixin"
   ],
   "injectors": {
     "defaultRequire": 1

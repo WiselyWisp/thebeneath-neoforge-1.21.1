@@ -49,5 +49,9 @@ public final class ModItems {
             new Item.Properties().stacksTo(1));
 
 
+    public static final DeferredItem<BlockItem> ATTUNEMENTALTAR = ITEMS.registerSimpleBlockItem(ModBlocks.ATTUNEMENT_ALTAR);
+
+
+
     private ModItems() {}
 }

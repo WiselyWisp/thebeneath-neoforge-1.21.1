@@ -2,6 +2,7 @@ package net.wiselywisp.thebeneath.block;
 
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.SoundType;
 import net.wiselywisp.thebeneath.block.custom.*;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.wiselywisp.thebeneath.fluid.ModFluids;
@@ -68,4 +69,10 @@ public final class ModBlocks {
             "archaeology_table",
             () -> new ArchaeologyTableBlock(
                     BlockBehaviour.Properties.ofFullCopy(Blocks.CARTOGRAPHY_TABLE).noOcclusion()));
+
+
+    public static final DeferredBlock<AttunementAltarBlock> ATTUNEMENT_ALTAR =
+            BLOCKS.register("attunementaltar", () ->
+                            new AttunementAltarBlock(BlockBehaviour.Properties.of().strength(0.7F).sound(SoundType.GLASS).lightLevel(state -> 5).noOcclusion()));
+
 }

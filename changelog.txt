@@ -7,3 +7,8 @@ Removed exit ground structure
 Fixed end gateway advancement being granted when leaving the beneath
 Added new hand bell item for locating the exit
 Changed Loot table of the void wanderer
+Added a crafting recipe for the ancient light orb
+Added Attunement Crystal
+Added a secondary ability to empty attunement
+Changed drop table for the stable void core
+Added a second level to empty attunement when applied to a pickaxe

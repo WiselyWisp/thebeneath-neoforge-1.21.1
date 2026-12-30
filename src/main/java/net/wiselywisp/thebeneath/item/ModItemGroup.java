@@ -27,6 +27,9 @@ public final class ModItemGroup {
                         entries.accept(ModBlocks.BRITTLE_BEDROCK.get());
                         entries.accept(ModItems.ARCHAEOLOGY_TABLE.get());
                         entries.accept(ModItems.HAND_BELL.get());
+                        entries.accept(ModBlocks.ATTUNEMENT_ALTAR.get());
+                        entries.accept(ModBlocks.BEDROCK_REMOVER.get());
+                        entries.accept(ModBlocks.STABLE_VOID_CORE.get());
 
                     }).build());
     private ModItemGroup() {}

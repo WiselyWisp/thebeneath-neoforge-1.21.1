@@ -1,0 +1,37 @@
+{
+  "format": "BLOCK",
+  "mode": "QUADS",
+  "bufferSize": "TRANSIENT",
+  "sort": false,
+  "layers": [
+    {
+      "type": "minecraft:texture",
+      "texture": "minecraft:textures/atlas/blocks.png"
+    },
+    {
+      "type": "veil:shader",
+      "name": "thebeneath:void_fluid"
+    },
+    {
+      "type": "minecraft:transparency",
+      "mode": "translucent"
+    },
+    {
+      "type": "minecraft:depth_test",
+      "mode": "always"
+    },
+    {
+      "type": "minecraft:cull",
+      "face": "none"
+    },
+    {
+      "type": "minecraft:lightmap",
+      "enabled": true
+    },
+    {
+      "type": "minecraft:write_mask",
+      "color": true,
+      "depth": false
+    }
+  ]
+}

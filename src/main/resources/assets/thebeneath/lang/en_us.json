@@ -32,6 +32,7 @@
   "block.thebeneath.archaeology_table": "Archaeology Table",
   "item.thebeneath.archaeology_table": "Archaeology Table",
   "entity.minecraft.villager.thebeneath.archaeologist": "Archaeologist",
-  "item.thebeneath.hand_bell": "Hand Bell"
+  "item.thebeneath.hand_bell": "Hand Bell",
+  "block.thebeneath.attunementaltar": "Attunement Crystal"
 
 }
